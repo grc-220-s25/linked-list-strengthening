@@ -1,3 +1,5 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class Exercises {
     /**
      * Returns a count of how many nodes are in the linked list.
@@ -12,7 +14,17 @@ public class Exercises {
      * @return the length of the list
      */
     public static int length(ListNode head) {
-        return -1;
+
+        // create variables
+        ListNode curr = head;
+        int count = 0;
+
+        while (curr != null) {
+            count++;
+            curr = curr.next;
+        }
+
+        return count;
     }
 
     /**
@@ -29,7 +41,12 @@ public class Exercises {
      * @return the new head of the linked list
      */
     public static ListNode prepend(ListNode head, int toAdd) {
-        return null;
+
+        ListNode newHead = new ListNode(toAdd, head);
+
+        head = newHead;
+
+        return head;
     }
 
     /**
@@ -45,7 +62,20 @@ public class Exercises {
      * @return the head of the list with the last element removed
      */
     public static ListNode removeLast(ListNode head) {
-        return null;
+
+        ListNode curr = head;
+
+        if (curr == null || curr.next == null) {
+            return null;
+        }
+
+        while (curr.next.next != null) {
+            curr = curr.next;
+        }
+
+        curr.next = null;
+
+        return head;
     }
 
     /**
@@ -60,7 +90,19 @@ public class Exercises {
      * @return the minimum value in the list 
      */
     public static int min(ListNode head) {
-        return -1;
+        int min = Integer.MAX_VALUE;
+
+        ListNode curr = head;
+
+        while (curr != null) {
+            if (curr.data < min) {
+                min = curr.data;
+            }
+
+            curr = curr.next;
+        }
+        
+        return min;
     }
 
     /**
@@ -81,10 +123,41 @@ public class Exercises {
      * @return the head of the list with the first instance of the minimum value removed
      */
     public static ListNode removeMin(ListNode head) {
-        return null;
-    }
 
-    /* ------ OPTIONAL CHALLENGE PROBLEMS ------ */
+        if (head == null || head.next == null) {
+            return null;
+        }
+
+        int min = Integer.MAX_VALUE;
+        ListNode curr = head;
+
+        while (curr != null) {
+
+            if (curr.data < min) {
+                min = curr.data;
+            }
+
+            curr = curr.next;
+        }
+
+        if (head.data == min) {
+            head = head.next;
+            return head;
+        }
+
+        curr = head;
+
+        while (curr.next != null) {
+            if (curr.next.data == min) {
+                curr.next = curr.next.next;
+                break;
+            }
+
+            curr = curr.next;
+        }
+
+        return head;
+    }
 
     /**
      * Returns whether two lists are of equal length AND each value in bigList is double
@@ -107,7 +180,28 @@ public class Exercises {
      * @return whether the values in bigList are twice the values in smallList
      */
     public static boolean isDoubled(ListNode smallList, ListNode bigList) {
-        return false;
+
+        if (smallList == null && bigList == null) {
+            return true;
+        }
+
+        ListNode smallCurr = smallList;
+        ListNode bigCurr = bigList;
+
+        while (smallCurr != null && bigCurr != null) {
+            if (smallCurr.data  != (bigCurr.data / 2)) {
+                return false;
+            }
+            smallCurr = smallCurr.next;
+            bigCurr = bigCurr.next;
+        }
+
+        if (bigCurr == null && smallCurr == null){
+            return true;
+        } else {
+            return false;
+        }
+
     }
 
     /**
@@ -125,6 +219,27 @@ public class Exercises {
      * @return the head of the new list after k rotations to the left
      */
     public static ListNode rotateLeft(ListNode head, int k) {
-        return null;
+
+        if (head == null || head.next == null) {
+            return head;
+        }
+
+
+        for (int i = k; i > 0; i--) {
+
+            ListNode curr = head;
+            ListNode temp = new ListNode(head.data, null);
+
+            while (curr.next != null) {
+                curr = curr.next;
+            }
+
+            curr.next = temp;
+
+            head = head.next;
+        }
+
+        return head;
     }
+
 }
